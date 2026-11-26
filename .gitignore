@@ -1,0 +1,24 @@
+# Datos locales que crea el servidor: su registro (con rotación) y los temporales de las pruebas
+datos/
+*.log
+
+# Configuración personal de agentes extra (se parte de agentes.ejemplo.json)
+agentes.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (solo para tests\humo_frontend.js)
+node_modules/
+
+# Accesos directos, secretos y archivos del sistema o del editor
+*.lnk
+.env
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

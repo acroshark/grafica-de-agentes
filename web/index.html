@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Gráfica de agentes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header id="hud">
+  <div class="hud-titulo">
+    <span class="logo" aria-hidden="true"></span>
+    <h1>Gráfica de agentes</h1>
+  </div>
+  <div class="hud-bloque reloj" id="hud-reloj" title="Hora local">--:--:--</div>
+  <div class="hud-bloque hud-gpu" title="Memoria de vídeo usada / total">
+    <span class="hud-etq">VRAM</span>
+    <div class="barra"><div class="barra-relleno" id="gpu-relleno"></div></div>
+    <span class="gpu-texto" id="gpu-texto">—</span>
+  </div>
+  <div class="hud-bloque" title="Agentes presentes ahora mismo"><span class="hud-etq">Activos</span><b id="cont-activos">0</b></div>
+  <div class="hud-bloque" title="Agentes trabajando ahora mismo"><span class="hud-etq">Trabajando</span><b id="cont-trabajando">0</b></div>
+  <div class="hud-bloque conexion" id="conexion" data-modo="conectando" title="Estado de la conexión con el servidor local">
+    <span class="punto" aria-hidden="true"></span><span id="conexion-texto" role="status" aria-live="polite">Conectando…</span>
+  </div>
+  <button type="button" id="btn-panel" class="btn-panel" aria-controls="lateral" aria-expanded="false" title="Mostrar u ocultar el panel lateral">Panel</button>
+</header>
+<main id="principal">
+  <div id="escenario">
+    <canvas id="lienzo" role="img" aria-label="Mapa del cuartel con los agentes"></canvas>
+    <div id="insignia-demo" class="banner-demo" role="alert" hidden title="Activaste la demo con ?demo=1 o con la tecla D">MODO DEMO · datos simulados, no es real <span>(pulsa D para volver a los datos reales)</span></div>
+    <div id="ayuda" class="ayuda">Clic: ver detalles · 1-9: elegir · D: demo · Esc: cerrar</div>
+  </div>
+  <aside id="lateral">
+    <section id="detalle" class="tarjeta" hidden aria-labelledby="det-nombre">
+      <div class="detalle-cab">
+        <span id="det-color" class="det-color" aria-hidden="true"></span>
+        <h2 id="det-nombre">—</h2>
+        <button type="button" id="det-cerrar" class="btn-cerrar" title="Cerrar (Esc)" aria-label="Cerrar detalles">×</button>
+      </div>
+      <div class="det-fila"><span id="det-estado" class="chip">—</span><span id="det-desde" class="det-desde"></span></div>
+      <p id="det-actividad" class="det-actividad"></p>
+      <div id="det-progreso" class="det-progreso" hidden><div id="det-progreso-relleno"></div></div>
+      <figure id="det-imagen" class="det-imagen" hidden>
+        <canvas id="det-lienzo" class="det-lienzo" role="img" aria-label="Última imagen terminada por ComfyUI"></canvas>
+        <figcaption id="det-imagen-pie" class="det-imagen-pie"></figcaption>
+      </figure>
+      <dl id="det-lista" class="det-lista"></dl>
+    </section>
+    <section class="tarjeta" aria-labelledby="tit-plantilla">
+      <h2 id="tit-plantilla">Plantilla</h2>
+      <ol id="lista-agentes" class="lista-agentes"></ol>
+    </section>
+    <section class="tarjeta eventos" aria-labelledby="tit-eventos">
+      <h2 id="tit-eventos">Eventos</h2>
+      <ol id="lista-eventos" class="lista-eventos"></ol>
+    </section>
+  </aside>
+</main>
+<script src="juego.js"></script>
+</body>
+</html>

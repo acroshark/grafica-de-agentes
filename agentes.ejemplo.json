@@ -1,0 +1,14 @@
+{
+  "_ayuda": "Cópialo como agentes.json (junto a servidor.py) para ver agentes EXTRA en la gráfica, además de los que se detectan solos (OpenClaw, modelos, ComfyUI, Claude...). Cada agente es un proceso: 'exe' es el nombre del ejecutable (python.exe, pythonw.exe, node.exe...) y 'regex' una expresión regular que se busca en su línea de comandos (sin distinguir mayúsculas; en JSON cada barra invertida va doble). 'id': minúsculas, números y guiones (no puede ser el de un agente que ya existe). 'nombre': hasta 24 caracteres. 'tipo': siempre \"otro\". 'estacion': mando, video, captacion, web, taller, cerebro, pintura, bots, claude, puerta, descanso o trading. Pon \"activo\": true para verlo. Las entradas mal escritas se ignoran y se apuntan en datos\\servidor.log. Los cambios se aplican solos en unos segundos.",
+  "agentes": [
+    {
+      "activo": false,
+      "id": "mi-bot",
+      "nombre": "Mi bot",
+      "tipo": "otro",
+      "estacion": "taller",
+      "exe": "python.exe",
+      "regex": "[\\\\/]mi_bot\\.py"
+    }
+  ]
+}
